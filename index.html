@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stay Safe KSA — Saudi Arabia Conflict Safety Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F4EE; --bg2: #EFEAE0; --surface: #FFFFFF; --border: #DDD5C5;
+    --text: #1C1814; --text2: #6B6155; --sand: #A07840; --sand-light: #C4A96B;
+    --red: #C0392B; --red-light: #FDF0EE; --red-border: #F0C0BA;
+    --amber: #B7600A; --amber-light: #FDF5EC; --amber-border: #F0D8B0;
+    --green: #1A6B40; --green-light: #EDF7F2; --green-border: #A8D8BC;
+    --blue: #1A4A7A; --blue-light: #EEF4FB; --blue-border: #A8C0E0;
+    --purple: #5B3A8A; --purple-light: #F3EEFB; --purple-border: #C9B0E8;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'IBM Plex Sans',sans-serif; font-weight:400; font-size:15px; line-height:1.6; }
+  a { color:inherit; }
+
+  /* EMERGENCY BAR */
+  .emergency-bar { background:var(--red); color:white; padding:10px 1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .emergency-label { font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:0.2em; background:rgba(255,255,255,0.2); padding:3px 8px; border-radius:3px; white-space:nowrap; flex-shrink:0; }
+  .emergency-text { font-size:13px; font-weight:400; flex:1; }
+  .emergency-numbers { display:flex; gap:0.8rem; flex-wrap:wrap; }
+  .emergency-num { font-family:var(--mono); font-size:12px; font-weight:500; background:rgba(255,255,255,0.15); padding:3px 10px; border-radius:3px; white-space:nowrap; }
+
+  /* HEADER */
+  header { background:var(--surface); border-bottom:1px solid var(--border); padding:0 1.5rem; position:sticky; top:0; z-index:50; box-shadow:0 1px 8px rgba(0,0,0,0.06); }
+  .header-inner { max-width:1300px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0.9rem 0; gap:1rem; flex-wrap:wrap; }
+  .brand-area { display:flex; align-items:center; gap:0.8rem; }
+  .brand-icon { width:38px; height:38px; background:var(--red); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .brand-name { font-size:17px; font-weight:600; color:var(--text); letter-spacing:-0.01em; }
+  .brand-sub { font-size:11px; color:var(--text2); font-weight:300; }
+  .header-right { display:flex; align-items:center; gap:1.2rem; }
+  .clock-area { text-align:right; }
+  .clock { font-family:var(--mono); font-size:16px; font-weight:500; color:var(--text); }
+  .clock-sub { font-size:10px; color:var(--text2); letter-spacing:0.1em; }
+  .live-badge { display:flex; align-items:center; gap:6px; background:var(--red-light); border:1px solid var(--red-border); color:var(--red); font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:0.15em; padding:4px 10px; border-radius:20px; }
+  .live-dot { width:6px; height:6px; background:var(--red); border-radius:50%; animation:pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+  /* TICKER */
+  .alert-strip { background:var(--amber-light); border-bottom:1px solid var(--amber-border); padding:10px 1.5rem; overflow:hidden; }
+  .alert-strip-inner { max-width:1300px; margin:0 auto; display:flex; align-items:center; gap:1rem; }
+  .alert-strip-label { font-family:var(--mono); font-size:9px; font-weight:500; letter-spacing:0.2em; color:var(--amber); text-transform:uppercase; white-space:nowrap; flex-shrink:0; }
+  .ticker-outer { overflow:hidden; flex:1; }
+  .ticker-inner { display:flex; white-space:nowrap; animation:ticker 45s linear infinite; font-size:12px; color:var(--amber); }
+  .ticker-inner span { padding:0 2.5rem; }
+  .ticker-inner span::before { content:'● '; font-size:8px; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* PAGE */
+  .page { max-width:1300px; margin:0 auto; padding:1.5rem; display:grid; grid-template-columns:1fr 360px; gap:1.5rem; align-items:start; }
+
+  /* CARDS */
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:1.2rem; box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+  .card-header { padding:0.85rem 1.2rem; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; }
+  .card-title { font-size:13px; font-weight:600; color:var(--text); }
+  .card-meta { font-family:var(--mono); font-size:10px; color:var(--text2); }
+
+  /* THREAT */
+  .threat-banner { padding:1rem 1.2rem; background:#FEF3F2; border-bottom:1px solid var(--red-border); display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .threat-icon { font-size:24px; flex-shrink:0; }
+  .threat-level { font-size:16px; font-weight:600; color:var(--red); }
+  .threat-desc { font-size:12px; color:#8B3A30; font-weight:300; line-height:1.4; margin-top:2px; }
+  .threat-bar-visual { margin-left:auto; display:flex; gap:3px; align-items:center; }
+  .tb-seg { width:18px; height:18px; border-radius:3px; }
+  .tb-seg.on-1{background:#27AE60} .tb-seg.on-2{background:#F1C40F} .tb-seg.on-3{background:#E67E22} .tb-seg.on-4{background:var(--red)} .tb-seg.off{background:#E0E0E0}
+
+  /* QUICK GRID */
+  .quick-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+  .quick-item { padding:1rem; border-right:1px solid var(--border); text-align:center; }
+  .quick-item:last-child { border-right:none; }
+  .quick-icon { font-size:22px; margin-bottom:5px; }
+  .quick-label { font-size:10px; color:var(--text2); font-weight:400; margin-bottom:3px; }
+  .quick-val { font-size:13px; font-weight:600; }
+  .qv-warn{color:var(--amber)} .qv-ok{color:var(--green)} .qv-danger{color:var(--red)}
+
+  /* ACTION ITEMS */
+  .action-item { padding:1rem 1.2rem; border-bottom:1px solid var(--bg2); display:flex; gap:0.9rem; transition:background 0.15s; }
+  .action-item:last-child { border-bottom:none; }
+  .action-item:hover { background:var(--bg); }
+  .action-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; margin-top:2px; }
+  .ai-red{background:var(--red-light)} .ai-amber{background:var(--amber-light)} .ai-blue{background:var(--blue-light)}
+  .action-headline { font-size:14px; font-weight:600; color:var(--text); margin-bottom:3px; line-height:1.35; }
+  .action-detail { font-size:12px; font-weight:300; color:var(--text2); line-height:1.5; }
+
+  /* OFFICIAL CHANNELS */
+  .channel-item { padding:0.9rem 1.2rem; border-bottom:1px solid var(--bg2); display:flex; gap:0.9rem; align-items:flex-start; transition:background 0.15s; }
+  .channel-item:last-child { border-bottom:none; }
+  .channel-item:hover { background:var(--bg); }
+  .channel-logo { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; border:1px solid var(--border); background:var(--surface); }
+  .channel-body { flex:1; min-width:0; }
+  .channel-name-row { display:flex; align-items:center; gap:6px; margin-bottom:2px; flex-wrap:wrap; }
+  .channel-name { font-size:13px; font-weight:600; color:var(--text); }
+  .channel-platform { font-family:var(--mono); font-size:9px; color:var(--text2); background:var(--bg2); padding:1px 5px; border-radius:3px; }
+  .channel-latest { font-size:11px; color:var(--text); line-height:1.4; margin-bottom:3px; }
+  .channel-latest strong { font-weight:600; color:var(--red); }
+  .channel-latest.amber strong { color:var(--amber); }
+  .channel-latest.ok strong { color:var(--green); }
+  .channel-time { font-family:var(--mono); font-size:9px; color:var(--text2); }
+  .channel-link { font-size:11px; color:var(--blue); text-decoration:none; display:inline-flex; align-items:center; gap:3px; margin-top:2px; }
+  .channel-link:hover { text-decoration:underline; }
+
+  /* FEED / EVENTS */
+  .event-item { padding:1rem 1.2rem; border-bottom:1px solid var(--bg2); display:flex; gap:0.9rem; transition:background 0.15s; animation:fadeIn 0.3s ease both; }
+  .event-item:last-child { border-bottom:none; }
+  .event-item:hover { background:var(--bg); }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+  .event-item:nth-child(1){animation-delay:.03s} .event-item:nth-child(2){animation-delay:.06s}
+  .event-item:nth-child(3){animation-delay:.09s} .event-item:nth-child(4){animation-delay:.12s}
+  .event-item:nth-child(5){animation-delay:.15s} .event-item:nth-child(6){animation-delay:.18s}
+  .event-item:nth-child(7){animation-delay:.21s}
+  .event-sev { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; margin-top:2px; }
+  .sev-critical{background:var(--red-light)} .sev-warning{background:var(--amber-light)} .sev-info{background:var(--blue-light)} .sev-context{background:var(--bg2)}
+  .event-body { flex:1; min-width:0; }
+  .event-meta { display:flex; align-items:center; gap:0.5rem; margin-bottom:4px; flex-wrap:wrap; }
+  .event-type { font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:2px 7px; border-radius:3px; }
+  .et-critical{background:var(--red-light);color:var(--red);border:1px solid var(--red-border)}
+  .et-warning{background:var(--amber-light);color:var(--amber);border:1px solid var(--amber-border)}
+  .et-info{background:var(--blue-light);color:var(--blue);border:1px solid var(--blue-border)}
+  .et-context{background:var(--bg2);color:var(--text2);border:1px solid var(--border)}
+  .event-date { font-size:11px; color:var(--text2); font-family:var(--mono); }
+  .event-headline { font-size:14px; font-weight:600; line-height:1.4; color:var(--text); margin-bottom:4px; }
+  .event-detail { font-size:12px; font-weight:300; color:var(--text2); line-height:1.5; }
+  .action-callout { margin-top:6px; background:var(--green-light); border:1px solid var(--green-border); border-radius:5px; padding:6px 10px; font-size:11px; color:var(--green); font-weight:500; display:flex; align-items:flex-start; gap:6px; }
+  .event-src { font-size:10px; color:#AAA090; margin-top:5px; font-family:var(--mono); }
+  .event-src a { color:var(--blue); text-decoration:none; }
+  .event-src a:hover { text-decoration:underline; }
+  .filter-row { display:flex; gap:4px; flex-wrap:wrap; }
+  .chip { font-size:11px; font-weight:500; padding:4px 10px; border-radius:20px; border:1px solid var(--border); background:var(--bg2); color:var(--text2); cursor:pointer; transition:all 0.15s; font-family:inherit; }
+  .chip:hover { border-color:var(--sand-light); color:var(--sand); }
+  .chip.active { background:var(--text); color:white; border-color:var(--text); }
+
+  /* ===== OSINT SECTION ===== */
+  .osint-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:1.2rem; box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+
+  .osint-header { padding:0.85rem 1.2rem; border-bottom:1px solid var(--border); background:linear-gradient(135deg, #0F1923 0%, #1C2D3D 100%); display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; }
+  .osint-title { font-size:13px; font-weight:600; color:white; display:flex; align-items:center; gap:7px; }
+  .osint-badge { font-family:var(--mono); font-size:9px; color:rgba(255,255,255,0.5); background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); padding:2px 8px; border-radius:3px; letter-spacing:0.1em; }
+  .osint-disclaimer { padding:0.6rem 1.2rem; background:#F0F4F8; border-bottom:1px solid var(--border); font-size:11px; color:var(--text2); line-height:1.4; }
+  .osint-disclaimer strong { color:var(--text); }
+
+  .osint-item { padding:1rem 1.2rem; border-bottom:1px solid var(--bg2); display:flex; gap:1rem; align-items:flex-start; transition:background 0.15s; animation:fadeIn 0.4s ease both; }
+  .osint-item:last-child { border-bottom:none; }
+  .osint-item:hover { background:var(--bg); }
+  .osint-item:nth-child(1){animation-delay:.05s} .osint-item:nth-child(2){animation-delay:.1s}
+  .osint-item:nth-child(3){animation-delay:.15s} .osint-item:nth-child(4){animation-delay:.2s}
+  .osint-item:nth-child(5){animation-delay:.25s}
+
+  .osint-left { display:flex; flex-direction:column; align-items:center; gap:6px; flex-shrink:0; width:62px; }
+
+  /* Stage-based confidence indicator */
+  .conf-stage { display:flex; flex-direction:column; align-items:center; gap:4px; width:62px; }
+  .conf-stage-pips { display:flex; gap:3px; }
+  .pip { width:11px; height:11px; border-radius:2px; background:#E5E0D8; }
+  .pip.filled-green { background:#1A6B40; }
+  .pip.filled-amber { background:#B7600A; }
+  .pip.filled-red { background:#C0392B; }
+  .conf-stage-word { font-family:var(--mono); font-size:8px; font-weight:600; letter-spacing:0.04em; text-align:center; line-height:1.3; text-transform:uppercase; }
+  .csw-confirmed { color:#1A6B40; }
+  .csw-corroborated { color:#2E7D32; }
+  .csw-plausible { color:#B7600A; }
+  .csw-unverified { color:#C0392B; }
+  .csw-disputed { color:#7B3A9A; }
+
+  .osint-source-icon { font-size:11px; color:var(--text2); text-align:center; line-height:1.3; }
+
+  .osint-body { flex:1; min-width:0; }
+  .osint-meta { display:flex; align-items:center; gap:0.5rem; margin-bottom:4px; flex-wrap:wrap; }
+  .osint-platform { font-size:9px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; padding:2px 7px; border-radius:3px; }
+  .op-x { background:#E8F0FE; color:#1565C0; border:1px solid #BBDEFB; }
+  .op-tg { background:#E3F2FD; color:#0277BD; border:1px solid #B3E5FC; }
+  .op-osint { background:var(--purple-light); color:var(--purple); border:1px solid var(--purple-border); }
+  .op-wire { background:#FFF8E1; color:#F57F17; border:1px solid #FFE082; }
+  .op-vid { background:#FCE4EC; color:#AD1457; border:1px solid #F48FB1; }
+
+  .osint-time { font-family:var(--mono); font-size:10px; color:var(--text2); }
+  .osint-headline { font-size:13px; font-weight:600; color:var(--text); line-height:1.4; margin-bottom:4px; }
+  .osint-detail { font-size:12px; font-weight:300; color:var(--text2); line-height:1.5; margin-bottom:5px; }
+
+  .conf-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:4px; }
+  .conf-label { font-size:10px; font-weight:600; padding:2px 8px; border-radius:3px; }
+  .cl-high { background:var(--green-light); color:var(--green); border:1px solid var(--green-border); }
+  .cl-med { background:var(--amber-light); color:var(--amber); border:1px solid var(--amber-border); }
+  .cl-low { background:var(--red-light); color:var(--red); border:1px solid var(--red-border); }
+  .conf-reason { font-size:10px; color:var(--text2); font-style:italic; }
+  .osint-src { font-size:10px; color:#AAA090; margin-top:4px; font-family:var(--mono); }
+  .osint-src a { color:var(--blue); text-decoration:none; }
+  .osint-src a:hover { text-decoration:underline; }
+
+  /* SIDEBAR */
+  .widget { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:1.2rem; box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+  .widget-header { padding:0.75rem 1rem; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:0.5rem; }
+  .widget-icon { font-size:14px; }
+  .widget-title { font-size:12px; font-weight:600; color:var(--text); }
+
+  /* ALERT CHANNELS */
+  .acb-section-label { font-family:var(--mono); font-size:9px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:0.4rem; padding-left:2px; }
+  .alert-channel-btn { display:flex; align-items:center; gap:0.8rem; padding:0.75rem 1rem; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:8px; margin-bottom:0.5rem; text-decoration:none; color:white; transition:background 0.15s; cursor:pointer; }
+  .alert-channel-btn:hover { background:rgba(255,255,255,0.13); }
+  .alert-channel-btn:last-of-type { margin-bottom:0; }
+  .acb-icon { font-size:18px; width:28px; text-align:center; flex-shrink:0; }
+  .acb-body { flex:1; min-width:0; }
+  .acb-name { font-size:13px; font-weight:600; color:white; }
+  .acb-desc { font-size:11px; color:rgba(255,255,255,0.55); margin-top:1px; }
+  .acb-arrow { font-size:14px; color:rgba(255,255,255,0.35); flex-shrink:0; }
+  .alert-tip { margin-top:0.8rem; font-size:11px; color:rgba(255,255,255,0.6); background:rgba(255,255,255,0.06); border-radius:6px; padding:0.6rem 0.8rem; line-height:1.5; }
+  .alert-tip strong { color:rgba(255,255,255,0.85); }
+
+  /* SIGNUP (kept for potential future use but hidden) */
+  .signup-card { background:var(--text); border-radius:10px; padding:1.3rem; margin-bottom:1.2rem; color:white; position:relative; overflow:hidden; }
+  .signup-card::before { content:''; position:absolute; top:-30px; right:-30px; width:100px; height:100px; background:rgba(255,255,255,0.04); border-radius:50%; }
+  .signup-title { font-size:15px; font-weight:600; margin-bottom:4px; display:flex; align-items:center; gap:7px; }
+  .signup-sub { font-size:12px; font-weight:300; color:rgba(255,255,255,0.65); margin-bottom:1rem; line-height:1.5; }
+  .signup-checks { display:flex; flex-direction:column; gap:7px; margin-bottom:1rem; }
+  .signup-check { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; color:rgba(255,255,255,0.85); }
+  .signup-check input[type="checkbox"] { accent-color:#E74C3C; width:13px; height:13px; cursor:pointer; flex-shrink:0; }
+  .signup-check .check-icon { font-size:13px; flex-shrink:0; }
+  .signup-input { width:100%; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:9px 12px; font-family:inherit; font-size:13px; color:white; outline:none; transition:border-color 0.2s; margin-bottom:8px; }
+  .signup-input::placeholder { color:rgba(255,255,255,0.35); }
+  .signup-input:focus { border-color:rgba(255,255,255,0.5); }
+  .signup-btn { width:100%; background:var(--red); color:white; border:none; border-radius:6px; padding:10px; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:background 0.2s; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .signup-btn:hover { background:#a93226; }
+  .signup-success { display:none; text-align:center; padding:8px; background:rgba(39,174,96,0.2); border:1px solid rgba(39,174,96,0.3); border-radius:6px; margin-top:8px; font-size:12px; color:#7DCEA0; }
+
+  /* AIRPORTS */
+  .airspace-warning { margin:0.7rem 1rem; padding:0.65rem 0.9rem; background:var(--red-light); border:1px solid var(--red-border); border-radius:6px; font-size:11px; color:#8B3A30; line-height:1.5; }
+  .airport-row { padding:0.7rem 1rem; border-bottom:1px solid var(--bg2); display:flex; align-items:flex-start; gap:0.7rem; }
+  .airport-row:last-of-type { border-bottom:none; }
+  .airport-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:4px; }
+  .ad-ok{background:var(--green)} .ad-partial{background:var(--amber)} .ad-danger{background:var(--red)}
+  .airport-info { flex:1; min-width:0; }
+  .airport-name-row { display:flex; align-items:center; gap:5px; margin-bottom:2px; flex-wrap:wrap; }
+  .airport-name { font-size:12px; font-weight:600; color:var(--text); }
+  .airport-code { font-family:var(--mono); font-size:10px; color:var(--text2); background:var(--bg2); padding:1px 5px; border-radius:3px; }
+  .airport-badge { font-size:9px; font-weight:600; letter-spacing:0.1em; padding:1px 6px; border-radius:3px; text-transform:uppercase; }
+  .ab-ok{background:var(--green-light);color:var(--green);border:1px solid var(--green-border)}
+  .ab-partial{background:var(--amber-light);color:var(--amber);border:1px solid var(--amber-border)}
+  .ab-danger{background:var(--red-light);color:var(--red);border:1px solid var(--red-border)}
+  .airport-detail { font-size:11px; color:var(--text2); line-height:1.4; }
+  .airport-src { font-size:10px; margin-top:3px; }
+  .airport-src a { color:var(--blue); text-decoration:none; }
+  .airport-src a:hover { text-decoration:underline; }
+  .airport-footnote { margin:0.5rem 1rem 0.8rem; font-size:10px; color:var(--text2); line-height:1.5; font-style:italic; }
+
+  /* EM NUMBERS */
+  .em-row { padding:0.65rem 1rem; border-bottom:1px solid var(--bg2); display:flex; align-items:center; justify-content:space-between; gap:0.5rem; }
+  .em-row:last-child { border-bottom:none; }
+  .em-label { font-size:12px; color:var(--text); }
+  .em-num { font-family:var(--mono); font-size:14px; font-weight:500; color:var(--red); }
+
+  /* SAFETY TIPS */
+  .tip-item { padding:0.65rem 1rem; border-bottom:1px solid var(--bg2); display:flex; gap:0.7rem; align-items:flex-start; font-size:12px; color:var(--text2); line-height:1.4; }
+  .tip-item:last-child { border-bottom:none; }
+  .tip-item strong { color:var(--text); }
+  .tip-icon { font-size:14px; flex-shrink:0; margin-top:1px; }
+
+  /* TIMELINE */
+  .tl-item { padding:0.65rem 1rem; border-bottom:1px solid var(--bg2); display:flex; gap:0.8rem; align-items:flex-start; }
+  .tl-item:last-child { border-bottom:none; }
+  .tl-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+  .tld-critical{background:var(--red)} .tld-warning{background:var(--amber)} .tld-info{background:var(--blue)}
+  .tl-date { font-family:var(--mono); font-size:10px; color:var(--text2); margin-bottom:1px; }
+  .tl-text { font-size:12px; color:var(--text); line-height:1.4; }
+  .tl-text strong { font-weight:600; }
+  .tl-src { font-size:10px; margin-top:2px; }
+  .tl-src a { color:var(--blue); text-decoration:none; }
+  .tl-src a:hover { text-decoration:underline; }
+
+  /* FOOTER */
+  footer { border-top:1px solid var(--border); padding:1.2rem 1.5rem; background:var(--surface); margin-top:1rem; }
+  .footer-inner { max-width:1300px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+  .footer-text { font-size:11px; color:var(--text2); }
+  .footer-links { display:flex; gap:1.2rem; flex-wrap:wrap; }
+  .footer-link { font-size:11px; color:var(--text2); text-decoration:none; transition:color 0.2s; }
+  .footer-link:hover { color:var(--sand); }
+
+  @media (max-width:900px) {
+    .page { grid-template-columns:1fr; }
+    .quick-grid { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="emergency-bar">
+  <div class="emergency-label">🚨 EMERGENCY</div>
+  <div class="emergency-text">If you are in immediate danger, call Saudi emergency services immediately.</div>
+  <div class="emergency-numbers">
+    <div class="emergency-num">Police: 999</div>
+    <div class="emergency-num">Ambulance: 911</div>
+    <div class="emergency-num">Civil Defence: 998</div>
+    <div class="emergency-num">Crisis Hotline: 920004444</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="brand-area">
+      <div class="brand-icon">🛡</div>
+      <div>
+        <div class="brand-name">Stay Safe KSA</div>
+        <div class="brand-sub">Civilian Safety Monitor · Saudi Arabia</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+      <div class="clock-area">
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="clock-sub">RIYADH TIME (AST)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="alert-strip">
+  <div class="alert-strip-inner">
+    <div class="alert-strip-label">⚠ Latest</div>
+    <div class="ticker-outer">
+      <!-- AUTO:TICKER:START -->
+      <div class="ticker-inner">
+        <span>TODAY (6 Mar): 3 ballistic missiles targeting Prince Sultan Air Base intercepted — Saudi MoD</span>
+        <span>TODAY: Drone intercepted east of Riyadh region — Saudi MoD official statement</span>
+        <span>Riyadh (RUH) airport open — delays expected, verify with your airline before heading out</span>
+        <span>Jeddah (JED) airport open and operating — less disrupted than Riyadh</span>
+        <span>If you hear explosions: stay indoors, move to interior room, await Civil Defence guidance</span>
+        <span>Saudi Civil Defence (@CD_KSA) is issuing real-time updates — follow now</span>
+        <span>TODAY (6 Mar): 3 ballistic missiles targeting Prince Sultan Air Base intercepted — Saudi MoD</span>
+        <span>TODAY: Drone intercepted east of Riyadh region — Saudi MoD official statement</span>
+        <span>Riyadh (RUH) airport open — delays expected, verify with your airline before heading out</span>
+        <span>Jeddah (JED) airport open and operating — less disrupted than Riyadh</span>
+        <span>If you hear explosions: stay indoors, move to interior room, await Civil Defence guidance</span>
+        <span>Saudi Civil Defence (@CD_KSA) is issuing real-time updates — follow now</span>
+      </div>
+      <!-- AUTO:TICKER:END -->
+    </div>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- LEFT COLUMN -->
+  <div>
+
+    <!-- CURRENT SITUATION -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Current Situation — Saudi Arabia</div>
+        <div class="card-meta">Updated: <!-- AUTO:TIMESTAMP:START -->6 March 2026<!-- AUTO:TIMESTAMP:END --></div>
+      </div>
+      <!-- AUTO:THREAT:START -->
+      <div class="threat-banner">
+        <div class="threat-icon">⚠️</div>
+        <div>
+          <div class="threat-level">High Risk — Active Conflict</div>
+          <div class="threat-desc">Iran continues to launch missiles and drones at Saudi territory. Saudi air defenses intercepted fresh attacks this morning (6 March). Stay indoors, stay informed, avoid non-essential movement.</div>
+        </div>
+        <div class="threat-bar-visual">
+          <div class="tb-seg on-1"></div><div class="tb-seg on-2"></div>
+          <div class="tb-seg on-3"></div><div class="tb-seg on-4"></div>
+          <div class="tb-seg off"></div>
+        </div>
+      </div>
+      <!-- AUTO:THREAT:END -->
+    </div>
+
+    <!-- AIRPORTS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">✈️ Airports — Live Status</div>
+        <div class="card-meta">Updated: <!-- AUTO:TIMESTAMP:START -->6 March 2026<!-- AUTO:TIMESTAMP:END --></div>
+      </div>
+      <div class="airspace-warning"><strong>⚠ EASA Advisory (to 6 March):</strong> Caution advised against operating in Saudi airspace due to active missiles, air defence activity, and interception risk. Verify with your airline.</div>
+      <!-- AUTO:AIRPORTS:START -->
+      <div class="airport-row">
+        <div class="airport-dot ad-partial"></div>
+        <div class="airport-info">
+          <div class="airport-name-row"><span class="airport-name">King Khalid Intl.</span><span class="airport-code">RUH · Riyadh</span><span class="airport-badge ab-partial">Delays</span></div>
+          <div class="airport-detail">Open. International flights operating. Virgin Atlantic resumed Mar 4. Turkish, Air France, KLM suspended. Call your airline first.</div>
+        </div>
+      </div>
+      <div class="airport-row">
+        <div class="airport-dot ad-partial"></div>
+        <div class="airport-info">
+          <div class="airport-name-row"><span class="airport-name">King Abdulaziz Intl.</span><span class="airport-code">JED · Jeddah</span><span class="airport-badge ab-partial">Delays</span></div>
+          <div class="airport-detail">Open and less disrupted than Riyadh. Good option for those seeking to depart.</div>
+        </div>
+      </div>
+      <div class="airport-row">
+        <div class="airport-dot ad-danger"></div>
+        <div class="airport-info">
+          <div class="airport-name-row"><span class="airport-name">King Fahd Intl.</span><span class="airport-code">DMM · Dammam</span><span class="airport-badge ab-danger">High Risk</span></div>
+          <div class="airport-detail">Operating but near Ras Tanura strike zone. Oman Air suspended. Partial NOTAM closure on northern airspace.</div>
+        </div>
+      </div>
+      <div class="airport-row">
+        <div class="airport-dot ad-ok"></div>
+        <div class="airport-info">
+          <div class="airport-name-row"><span class="airport-name">Prince Mohammad bin Abdulaziz</span><span class="airport-code">MED · Madinah</span><span class="airport-badge ab-ok">Operating</span></div>
+          <div class="airport-detail">No disruptions. Western KSA, away from active strike zones.</div>
+        </div>
+      </div>
+      <div class="airport-row" style="border-bottom:none">
+        <div class="airport-dot ad-ok"></div>
+        <div class="airport-info">
+          <div class="airport-name-row"><span class="airport-name">Abha International</span><span class="airport-code">AHB · Abha</span><span class="airport-badge ab-ok">Operating</span></div>
+          <div class="airport-detail">Southwest KSA, no disruptions reported.</div>
+        </div>
+      </div>
+      <!-- AUTO:AIRPORTS:END -->
+      <p class="airport-footnote">Always call your airline directly before traveling. Booking apps may not reflect real-time status.</p>
+    </div>
+
+    <!-- SITUATION UPDATES -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📋 Situation Updates</div>
+        <div class="filter-row">
+          <button class="chip active" onclick="filterFeed('all',this)">All</button>
+          <button class="chip" onclick="filterFeed('strike',this)">Strikes</button>
+          <button class="chip" onclick="filterFeed('travel',this)">Travel</button>
+          <button class="chip" onclick="filterFeed('official',this)">Official</button>
+        </div>
+      </div>
+      <div id="feed-items">
+      <!-- AUTO:FEED:START -->
+          <div class="event-sev sev-critical">💥</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-critical">Strike</span><span class="event-date">4 Mar 2026</span></div>
+            <div class="event-headline">Ras Tanura oil facility struck for the second time</div>
+            <div class="event-detail">An Iranian projectile hit the Ras Tanura terminal in the Eastern Province. Limited fire reported; Saudi crews responding. No civilian casualties reported at this time.</div>
+            <div class="action-callout">✔ If you live in or near the Eastern Province, stay indoors and monitor Civil Defence for air quality updates.</div>
+            <div class="event-src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia — 2026 Iranian Strikes on Saudi Arabia</a></div>
+          </div>
+        </div>
+
+        <div class="event-item" data-cat="strike">
+          <div class="event-sev sev-critical">🚁</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-critical">Strike</span><span class="event-date">3 Mar 2026</span></div>
+            <div class="event-headline">Drone strikes near Riyadh's Diplomatic Quarter</div>
+            <div class="event-detail">Iranian drones struck the US Embassy compound in Riyadh. Saudi authorities confirmed limited fire and minor damage. The US Embassy is now closed. Riyadh airport briefly paused operations but resumed.</div>
+            <div class="action-callout">✔ US citizens: register at mytravel.state.gov and call +1-202-501-4444 if you need assistance. Consider departing if safe to do so.</div>
+            <div class="event-src">Source: <a href="https://sa.usembassy.gov/security-alert-u-s-mission-to-the-kingdom-of-saudi-arabia-march-4-2026/" target="_blank">US Embassy Riyadh Security Alert</a> · <a href="https://www.cnbc.com/2026/03/03/us-iran-war-live-updates.html" target="_blank">CNBC</a></div>
+          </div>
+        </div>
+
+        <div class="event-item" data-cat="strike">
+          <div class="event-sev sev-warning">🛡</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-warning">Interception</span><span class="event-date">2–3 Mar 2026</span></div>
+            <div class="event-headline">Missiles targeting Riyadh airport and Prince Sultan Air Base intercepted</div>
+            <div class="event-detail">Saudi air defense systems successfully intercepted multiple ballistic missiles before they reached their targets. No material losses at either site. Interception activity can scatter debris over a wide area.</div>
+            <div class="action-callout">✔ Hearing a loud boom doesn't always mean a direct hit. Stay inside until Civil Defence issues the all-clear. Do not approach or touch any debris.</div>
+            <div class="event-src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia — 2026 Iranian Strikes on Saudi Arabia</a></div>
+          </div>
+        </div>
+
+        <div class="event-item" data-cat="travel">
+          <div class="event-sev sev-warning">✈️</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-warning">Travel</span><span class="event-date">4–6 Mar 2026</span></div>
+            <div class="event-headline">Some international flights resuming from Riyadh — but many airlines still suspended</div>
+            <div class="event-detail">Riyadh (RUH) is open. Turkish Airlines, Air France, KLM, and Oman Air have suspended routes. Virgin Atlantic resumed departures on March 4. Jeddah (JED) is less affected and a good alternative for departing travelers.</div>
+            <div class="action-callout">✔ Call your airline directly before going to the airport. Don't rely on booking apps — statuses are changing rapidly.</div>
+            <div class="event-src">Source: <a href="https://www.euronews.com/2026/03/04/us-and-israeli-strikes-on-iran-disrupt-regional-and-international-flights" target="_blank">Euronews</a> · <a href="https://www.flightradar24.com/blog/live/israel-launches-pre-emptive-strikes-on-iran-airspace-closures-going-into-place/" target="_blank">Flightradar24</a></div>
+          </div>
+        </div>
+
+        <div class="event-item" data-cat="travel">
+          <div class="event-sev sev-critical">⚠️</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-critical">Travel Alert</span><span class="event-date">Ongoing</span></div>
+            <div class="event-headline">Dammam airport (DMM) at elevated risk — near active strike zone</div>
+            <div class="event-detail">King Fahd International Airport is operating but is in the Eastern Province, close to Ras Tanura (struck twice). A partial airspace closure covers northern KSA bordering Iraq and the Persian Gulf.</div>
+            <div class="action-callout">✔ If you must travel through Dammam, verify with your airline first. Consider Riyadh or Jeddah as alternatives if possible.</div>
+            <div class="event-src">Source: <a href="https://www.flightradar24.com/blog/live/israel-launches-pre-emptive-strikes-on-iran-airspace-closures-going-into-place/" target="_blank">Flightradar24 NOTAM updates</a></div>
+          </div>
+        </div>
+
+        <div class="event-item" data-cat="official">
+          <div class="event-sev sev-info">📢</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-info">Official</span><span class="event-date">1 Mar 2026</span></div>
+            <div class="event-headline">Saudi government: no curfew in effect — air defenses are protecting the Kingdom</div>
+            <div class="event-detail">The Saudi government has condemned the Iranian strikes and states it will defend its citizens. As of 6 March, no curfew or civilian lockdown has been declared. Normal civilian movement is not restricted, though caution is strongly advised.</div>
+            <div class="action-callout">✔ Follow official Saudi government channels for any changes. No evacuation orders have been issued for civilian areas.</div>
+            <div class="event-src">Source: <a href="https://www.aljazeera.com/news/2026/2/28/world-reacts-to-us-israel-attack-on-iran-tehran-retaliation" target="_blank">Al Jazeera</a> · <a href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia</a></div>
+          </div>
+        </div>
+
+        <div class="event-item" data-cat="official" style="border-bottom:none">
+          <div class="event-sev sev-info">🌐</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-info">Travel Advisories</span><span class="event-date">3–4 Mar 2026</span></div>
+            <div class="event-headline">Multiple governments advising citizens to reconsider travel to Saudi Arabia</div>
+            <div class="event-detail">Canada, Australia, and the UK have issued advisories recommending against non-essential travel to KSA. The US State Department advises Americans to consider departing if they can do so safely. Check your home country's advisory for specific guidance and emergency hotlines.</div>
+            <div class="action-callout">✔ Look up your country's embassy in Riyadh or Jeddah and save their emergency number now, before you need it.</div>
+            <div class="event-src">Source: <a href="https://www.cnn.com/2026/03/04/travel/travel-advisories-middle-east-air-disruptions" target="_blank">CNN Travel</a> · <a href="https://sa.usembassy.gov/security-alert-u-s-mission-to-the-kingdom-of-saudi-arabia-march-4-2026/" target="_blank">US Embassy KSA</a></div>
+          </div>
+        </div>
+
+      <!-- AUTO:FEED:END -->
+      </div>
+    </div>
+
+    <!-- OSINT / SOCIAL MEDIA REPORTS -->
+    <div class="osint-card">
+      <div class="osint-header">
+        <div class="osint-title">
+          <span>📡</span> Social Media &amp; OSINT Reports
+        </div>
+        <div class="osint-badge">UNVERIFIED · USE CAUTION</div>
+      </div>
+      <div class="osint-disclaimer">
+        <strong>How to read this section:</strong> These are reports circulating on X, Telegram, and OSINT channels as of 6 March 2026. Each report is graded on a five-stage scale: <strong>Confirmed</strong> (officially verified) → <strong>Corroborated</strong> (multiple credible sources agree) → <strong>Plausible</strong> (physically consistent, limited sourcing) → <strong>Unverified</strong> (single source, no corroboration) → <strong>Disputed</strong> (contradicted by official accounts). Always wait for official confirmation before acting on lower-stage reports.
+      </div>
+      <!-- AUTO:OSINT:START -->
+      <div class="osint-item">
+        <div class="osint-left">
+          <div class="conf-stage">
+            <div class="conf-stage-pips">
+              <div class="pip filled-green"></div>
+              <div class="pip filled-green"></div>
+              <div class="pip filled-green"></div>
+              <div class="pip filled-green"></div>
+              <div class="pip filled-green"></div>
+            </div>
+            <div class="conf-stage-word csw-confirmed">Confirmed</div>
+          </div>
+          <div class="osint-source-icon">X / Wire<br>agencies</div>
+        </div>
+        <div class="osint-body">
+          <div class="osint-meta">
+            <span class="osint-platform op-x">X (Twitter)</span>
+            <span class="osint-platform op-wire">Wire Reports</span>
+            <span class="osint-time">6 Mar 2026 · Early morning AST</span>
+          </div>
+          <div class="osint-headline">Loud booms heard across southern Riyadh — residents reporting in large numbers</div>
+          <div class="osint-detail">Multiple civilian accounts on X describe two to three loud explosions in the southern Riyadh area in the early hours. This lines up exactly with the Saudi MoD's official confirmation of 3 ballistic missiles intercepted over Prince Sultan Air Base in Al-Kharj (80km south of Riyadh). Interception booms are frequently heard by residents many kilometres from the actual intercept point.</div>
+          <div class="conf-row">
+            <span class="conf-label cl-high">HIGH CONFIDENCE</span>
+            <span class="conf-reason">Officially confirmed by Saudi MoD; consistent with multiple civilian accounts</span>
+          </div>
+          <div class="osint-src">
+            Sources: <a href="https://www.arabnews.com/node/2635432/saudi-arabia" target="_blank">Arab News (6 Mar)</a> · <a href="https://english.aawsat.com/gulf/5248108-saudi-arabia-destroys-4-rockets-2-drones-al-kharj-eastern-region" target="_blank">Asharq Al-Awsat</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORT 2 — HIGH CONFIDENCE -->
+      <div class="osint-item">
+        <div class="osint-left">
+          <div class="conf-stage">
+            <div class="conf-stage-pips">
+              <div class="pip filled-green"></div>
+              <div class="pip filled-green"></div>
+              <div class="pip filled-green"></div>
+              <div class="pip filled-green"></div>
+              <div class="pip filled-green"></div>
+            </div>
+            <div class="conf-stage-word csw-confirmed">Confirmed</div>
+          </div>
+          <div class="osint-source-icon">X / OSINT<br>trackers</div>
+        </div>
+        <div class="osint-body">
+          <div class="osint-meta">
+            <span class="osint-platform op-x">X (Twitter)</span>
+            <span class="osint-platform op-osint">OSINT</span>
+            <span class="osint-time">5–6 Mar 2026</span>
+          </div>
+          <div class="osint-headline">Drone intercepted east of Riyadh region — residents in eastern suburbs report flash and sound</div>
+          <div class="osint-detail">Accounts from Riyadh's eastern suburbs describe a bright flash followed by a single loud crack, consistent with close-range air defense interception. Saudi MoD has officially confirmed a drone was shot down east of the Riyadh region on 6 March, and a separate drone in the Eastern Province. OSINT flight trackers noted abnormal Saudi Air Force activity in that corridor late Thursday night.</div>
+          <div class="conf-row">
+            <span class="conf-label cl-high">HIGH CONFIDENCE</span>
+            <span class="conf-reason">Officially confirmed; civilian reports geographically consistent</span>
+          </div>
+          <div class="osint-src">
+            Sources: <a href="https://www.arabnews.com/node/2635432/saudi-arabia" target="_blank">Arab News (6 Mar)</a> · <a href="https://english.alarabiya.net/News/saudi-arabia/2026/03/05/saudi-arabia-intercepts-destroys-three-cruise-missiles-several-drones-" target="_blank">Al Arabiya</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORT 3 — MEDIUM CONFIDENCE -->
+      <div class="osint-item">
+        <div class="osint-left">
+          <div class="conf-stage">
+            <div class="conf-stage-pips">
+              <div class="pip filled-amber"></div>
+              <div class="pip filled-amber"></div>
+              <div class="pip filled-amber"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+            </div>
+            <div class="conf-stage-word csw-plausible">Plausible</div>
+          </div>
+          <div class="osint-source-icon">Telegram<br>channels</div>
+        </div>
+        <div class="osint-body">
+          <div class="osint-meta">
+            <span class="osint-platform op-tg">Telegram</span>
+            <span class="osint-platform op-x">X (Twitter)</span>
+            <span class="osint-time">6 Mar 2026 · Unverified</span>
+          </div>
+          <div class="osint-headline">Reports of debris or shrapnel falling in a residential area south of Riyadh</div>
+          <div class="osint-detail">Several Telegram channels focused on the Gulf conflict are circulating photos claiming to show missile debris in a residential area south of Riyadh, described as Al-Kharj or nearby. The images have not been geolocated independently. Saudi authorities have not confirmed any debris causing civilian harm. Interception debris does fall during successful intercepts — this is physically plausible but the specific location and scale of the images are unverified.</div>
+          <div class="conf-row">
+            <span class="conf-label cl-med">MEDIUM CONFIDENCE</span>
+            <span class="conf-reason">Physically plausible given confirmed intercepts; images not independently verified</span>
+          </div>
+          <div class="osint-src">
+            Sources: Telegram OSINT channels (unverified) · <a href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia background</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORT 4 — MEDIUM CONFIDENCE -->
+      <div class="osint-item">
+        <div class="osint-left">
+          <div class="conf-stage">
+            <div class="conf-stage-pips">
+              <div class="pip filled-green"></div>
+              <div class="pip filled-green"></div>
+              <div class="pip filled-amber"></div>
+              <div class="pip filled-amber"></div>
+              <div class="pip"></div>
+            </div>
+            <div class="conf-stage-word csw-corroborated">Corroborated</div>
+          </div>
+          <div class="osint-source-icon">AFP wire<br>+ X</div>
+        </div>
+        <div class="osint-body">
+          <div class="osint-meta">
+            <span class="osint-platform op-wire">AFP Wire</span>
+            <span class="osint-platform op-x">X (Twitter)</span>
+            <span class="osint-time">5–6 Mar 2026</span>
+          </div>
+          <div class="osint-headline">Smoke sighted near the Diplomatic Quarter area of Riyadh overnight</div>
+          <div class="osint-detail">AFP, citing four eyewitnesses, reported smoke visible over Riyadh's Diplomatic Quarter overnight. Reuters separately cited Saudi military sources saying air defense systems intercepted drones in the diplomatic district. It is unclear if the smoke relates to a fresh overnight incident or is residual from previously confirmed events on 3 March (the drone strike near the US Embassy). No new MoD statement specifically addresses overnight Diplomatic Quarter activity on 5–6 March.</div>
+          <div class="conf-row">
+            <span class="conf-label cl-med">MEDIUM CONFIDENCE</span>
+            <span class="conf-reason">AFP and Reuters eyewitness reports credible; unclear if new or residual from prior confirmed incident</span>
+          </div>
+          <div class="osint-src">
+            Sources: <a href="https://www.kurdistan24.net/en/story/897562" target="_blank">AFP via Kurdistan24</a> · <a href="https://www.middleeasteye.net/live-blog/live-blog-update/afp-loud-explosions-heard-saudi-capital-riyadh" target="_blank">Middle East Eye</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORT 5 — LOW CONFIDENCE -->
+      <div class="osint-item" style="border-bottom:none">
+        <div class="osint-left">
+          <div class="conf-stage">
+            <div class="conf-stage-pips">
+              <div class="pip filled-red"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+              <div class="pip"></div>
+            </div>
+            <div class="conf-stage-word csw-unverified">Unverified</div>
+          </div>
+          <div class="osint-source-icon">X / unverified<br>accounts</div>
+        </div>
+        <div class="osint-body">
+          <div class="osint-meta">
+            <span class="osint-platform op-x">X (Twitter)</span>
+            <span class="osint-time">6 Mar 2026 · Unverified</span>
+          </div>
+          <div class="osint-headline">Unverified claim: strike on civilian infrastructure in Riyadh's northern districts</div>
+          <div class="osint-detail">Several low-follower accounts are posting claims of a strike hitting civilian infrastructure in Riyadh's northern districts. No official confirmation. No corroborating video or photo with verified geolocation. Saudi MoD has not issued any statement matching this description. This type of unverified claim spreads rapidly on social media during conflict — treat with significant skepticism unless confirmed by Saudi Civil Defence or MoD.</div>
+          <div class="conf-row">
+            <span class="conf-label cl-low">LOW CONFIDENCE</span>
+            <span class="conf-reason">No official confirmation; no corroborating video; single-source low-credibility accounts</span>
+          </div>
+          <div class="osint-src">
+            Source: Unverified X accounts — <strong>do not act on this report without official confirmation</strong>
+          </div>
+        </div>
+      </div>
+      <!-- AUTO:OSINT:END -->
+    </div>
+
+    <!-- OFFICIAL CHANNELS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📢 What Official Sources Are Saying</div>
+        <div class="card-meta">As of <!-- AUTO:TIMESTAMP:START -->6 March 2026<!-- AUTO:TIMESTAMP:END --></div>
+      </div>
+      <!-- AUTO:OFFICIAL:START -->
+      <div class="channel-item">
+        <div class="channel-logo">🇸🇦</div>
+        <div class="channel-body">
+          <div class="channel-name-row"><span class="channel-name">Saudi Civil Defence</span><span class="channel-platform">@CD_KSA on X</span></div>
+          <div class="channel-latest"><strong>Active alerts being issued in real time.</strong> Civil Defence is posting guidance on missile interceptions, debris locations, and shelter-in-place orders. Follow for all-clear announcements after each incident.</div>
+          <div class="channel-time">Real-time · Authoritative for all KSA residents</div>
+          <a class="channel-link" href="https://x.com/CD_KSA" target="_blank">→ Follow @CD_KSA on X</a>
+        </div>
+      </div>
+      <div class="channel-item">
+        <div class="channel-logo">🇸🇦</div>
+        <div class="channel-body">
+          <div class="channel-name-row"><span class="channel-name">Saudi Ministry of Defence</span><span class="channel-platform">Official MoD on X</span></div>
+          <div class="channel-latest"><strong>This morning (6 Mar): 3 ballistic missiles targeting Prince Sultan Air Base intercepted.</strong> Also confirmed drone interceptions east of Riyadh region and in the Eastern Province. All threats neutralized. MoD posts each interception as it happens.</div>
+          <div class="channel-time">6 March 2026 — Arab News, Asharq Al-Awsat</div>
+          <a class="channel-link" href="https://www.arabnews.com/node/2635432/saudi-arabia" target="_blank">→ Full report: Arab News</a>
+        </div>
+      </div>
+      <div class="channel-item">
+        <div class="channel-logo">🇸🇦</div>
+        <div class="channel-body">
+          <div class="channel-name-row"><span class="channel-name">Saudi Foreign Ministry</span><span class="channel-platform">Official Statement</span></div>
+          <div class="channel-latest amber"><strong>Iranian strikes condemned "in the strongest terms."</strong> Government states it will take "all necessary measures" to defend Saudi citizens and residents. No curfew or martial law declared. Saudi Cabinet (chaired by MBS) formally reserved the Kingdom's right to respond.</div>
+          <div class="channel-time">1–3 March 2026</div>
+          <a class="channel-link" href="https://www.aljazeera.com/news/2026/2/28/world-reacts-to-us-israel-attack-on-iran-tehran-retaliation" target="_blank">→ Read via Al Jazeera</a>
+        </div>
+      </div>
+      <div class="channel-item">
+        <div class="channel-logo">🌍</div>
+        <div class="channel-body">
+          <div class="channel-name-row"><span class="channel-name">EASA (European Aviation Safety)</span><span class="channel-platform">Aviation Advisory</span></div>
+          <div class="channel-latest amber"><strong>Caution advised against operating in Saudi airspace</strong> due to active missiles, air defense systems, and interception risk. Northern KSA airspace partially closed. Valid through 6 March — check for extensions.</div>
+          <div class="channel-time">Extended 2 March 2026</div>
+          <a class="channel-link" href="https://ops.group/blog/middle-east-airspace-update/" target="_blank">→ Full airspace update via ops.group</a>
+        </div>
+      </div>
+      <div class="channel-item" style="border-bottom:none">
+        <div class="channel-logo">📰</div>
+        <div class="channel-body">
+          <div class="channel-name-row"><span class="channel-name">Arab News / Saudi Gazette</span><span class="channel-platform">English-language news in KSA</span></div>
+          <div class="channel-latest ok"><strong>Continuous English-language coverage</strong> of Saudi-specific developments including government statements, interception updates, and civilian guidance.</div>
+          <div class="channel-time">Continuously updated</div>
+          <a class="channel-link" href="https://www.arabnews.com" target="_blank">→ Arab News</a>
+          &nbsp;·&nbsp;
+          <a class="channel-link" href="https://saudigazette.com.sa" target="_blank">→ Saudi Gazette</a>
+        </div>
+      </div>
+      <!-- AUTO:OFFICIAL:END -->
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div>
+
+    <!-- ALERT CHANNELS -->
+    <div class="signup-card">
+      <div class="signup-title">🔔 Get Emergency Alerts</div>
+      <div class="signup-sub">The fastest alerts come directly from Saudi official channels — these work for everyone in KSA regardless of nationality. If you're a foreign national, also check your own government's advisory service.</div>
+
+      <div class="acb-section-label">🇸🇦 Saudi Official — for everyone</div>
+      <a class="alert-channel-btn" href="https://x.com/CD_KSA" target="_blank">
+        <span class="acb-icon">𝕏</span>
+        <div class="acb-body">
+          <div class="acb-name">Saudi Civil Defence — @CD_KSA</div>
+          <div class="acb-desc">Real-time shelter, debris &amp; all-clear alerts · Enable push notifications</div>
+        </div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://t.me/CD_KSA" target="_blank">
+        <span class="acb-icon">✈</span>
+        <div class="acb-body">
+          <div class="acb-name">Civil Defence on Telegram</div>
+          <div class="acb-desc">Push notifications even when X is congested</div>
+        </div>
+        <span class="acb-arrow">→</span>
+      </a>
+
+      <div class="acb-section-label" style="margin-top:0.7rem">🌍 Foreign nationals — find your country</div>
+      <a class="alert-channel-btn" href="https://sa.usembassy.gov/u-s-citizen-services/security-and-emergency-preparedness/enroll-in-step/" target="_blank">
+        <span class="acb-icon">🇺🇸</span>
+        <div class="acb-body"><div class="acb-name">US — STEP Program</div><div class="acb-desc">Enroll for embassy emergency emails</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://www.gov.uk/foreign-travel-advice/saudi-arabia" target="_blank">
+        <span class="acb-icon">🇬🇧</span>
+        <div class="acb-body"><div class="acb-name">UK — FCDO Travel Alerts</div><div class="acb-desc">Sign up for Foreign Office email alerts</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://www.smartraveller.gov.au/destinations/middle-east/saudi-arabia" target="_blank">
+        <span class="acb-icon">🇦🇺</span>
+        <div class="acb-body"><div class="acb-name">Australia — Smartraveller</div><div class="acb-desc">Register for DFAT travel alerts</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://travel.gc.ca/travelling/advisories" target="_blank">
+        <span class="acb-icon">🇨🇦</span>
+        <div class="acb-body"><div class="acb-name">Canada — Travel Advisories</div><div class="acb-desc">Register with Registration of Canadians Abroad</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://www.passportindia.gov.in" target="_blank">
+        <span class="acb-icon">🇮🇳</span>
+        <div class="acb-body"><div class="acb-name">India — MEA / Embassy Riyadh</div><div class="acb-desc">Contact Indian Embassy: +966-11-4884144</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://kemlu.go.id/riyadh" target="_blank">
+        <span class="acb-icon">🇮🇩</span>
+        <div class="acb-body"><div class="acb-name">Indonesia — KBRI Riyadh</div><div class="acb-desc">Indonesian Embassy: +966-11-4882800</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://philippine-embassy.org.sa" target="_blank">
+        <span class="acb-icon">🇵🇭</span>
+        <div class="acb-body"><div class="acb-name">Philippines — PCG / Embassy</div><div class="acb-desc">DFA hotline: +632-8651-9400</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://slemb.mofa.go.kr" target="_blank">
+        <span class="acb-icon">🇰🇷</span>
+        <div class="acb-body"><div class="acb-name">Korea — Embassy Riyadh</div><div class="acb-desc">+966-11-4883686 · MOFA safe trip app</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://www.mofa.go.jp/a_o/me_a/sa" target="_blank">
+        <span class="acb-icon">🇯🇵</span>
+        <div class="acb-body"><div class="acb-name">Japan — Embassy Riyadh</div><div class="acb-desc">Overseas Safety Information via MOFA</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://riyadh.nepalembassy.gov.np" target="_blank">
+        <span class="acb-icon">🇳🇵</span>
+        <div class="acb-body"><div class="acb-name">Nepal — Embassy Riyadh</div><div class="acb-desc">+966-11-4542361 · Nepal Embassy KSA</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://bdembassy-riyadh.org" target="_blank">
+        <span class="acb-icon">🇧🇩</span>
+        <div class="acb-body"><div class="acb-name">Bangladesh — Embassy Riyadh</div><div class="acb-desc">+966-11-4541373 · Bangladesh Embassy KSA</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+
+      <div class="alert-tip">💡 <strong>Tip:</strong> Enable push notifications for @CD_KSA on X — this is the fastest real-time alert channel for everyone in KSA, regardless of nationality.</div>
+    </div>
+
+    <!-- EMERGENCY NUMBERS -->
+    <div class="widget">
+      <div class="widget-header"><span class="widget-icon">📞</span><span class="widget-title">Emergency Contacts</span></div>
+      <div class="em-row"><span class="em-label">🚓 Police</span><span class="em-num">999</span></div>
+      <div class="em-row"><span class="em-label">🚑 Ambulance / Emergency</span><span class="em-num">911</span></div>
+      <div class="em-row"><span class="em-label">🔥 Civil Defence / Fires</span><span class="em-num">998</span></div>
+      <div class="em-row"><span class="em-label">📞 Crisis Hotline (KSA)</span><span class="em-num">920004444</span></div>
+      <div class="em-row"><span class="em-label">📡 Civil Defence on X</span><span class="em-num" style="font-size:11px"><a href="https://x.com/CD_KSA" target="_blank" style="color:var(--red)">@CD_KSA</a></span></div>
+      <div class="em-row" style="border-bottom:none;flex-direction:column;align-items:flex-start;gap:3px;">
+        <span class="em-label" style="font-size:11px;color:var(--text2)">🌍 Foreign nationals — contact your country's embassy in Riyadh or Jeddah. Save that number now, before you need it.</span>
+      </div>
+    </div>
+
+    <!-- WHAT TO DO -->
+    <div class="card" style="border-radius:10px;overflow:hidden;margin-bottom:1.2rem;box-shadow:0 1px 4px rgba(0,0,0,0.04);">
+      <div class="card-header">
+        <div class="card-title">🏠 What Should You Do Right Now?</div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon ai-red">🏠</div>
+        <div>
+          <div class="action-headline">Stay home if possible. Avoid non-essential travel.</div>
+          <div class="action-detail">Attacks are continuing today. Air defenses are working but interception debris can fall over a wide area. Avoid highways, airports, and crowded areas unless you have a pressing reason to go out.</div>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon ai-amber">📱</div>
+        <div>
+          <div class="action-headline">Keep your phone charged. Save emergency numbers now.</div>
+          <div class="action-detail">Save Police (999), Ambulance (911), and Civil Defence (998). Keep a power bank handy. Let family and friends know where you are. Enable emergency broadcast alerts on your phone if available.</div>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon ai-amber">🏗</div>
+        <div>
+          <div class="action-headline">Know the safest room in your building before you need it.</div>
+          <div class="action-detail">Pick an interior room on a lower floor, away from windows and outer walls. If you hear explosions or sirens, go there immediately. Do not go outside to look. Wait for the official all-clear from Saudi Civil Defence.</div>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon ai-blue">🧳</div>
+        <div>
+          <div class="action-headline">Prepare a basic go-bag, just in case.</div>
+          <div class="action-detail">Keep your passport, important documents, medications, cash, and 3 days of water and food in one accessible place. If you are a foreign national considering departure, check your airline's latest status before heading to any airport.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAFETY TIPS -->
+    <div class="widget">
+      <div class="widget-header"><span class="widget-icon">💡</span><span class="widget-title">If You Hear an Explosion</span></div>
+      <div class="tip-item"><span class="tip-icon">🏠</span><div><strong>Stay inside.</strong> Move to an interior room on a lower floor, away from windows and exterior walls.</div></div>
+      <div class="tip-item"><span class="tip-icon">🚫</span><div><strong>Don't go outside</strong> to see what happened. Debris from intercepted missiles falls over a wide area.</div></div>
+      <div class="tip-item"><span class="tip-icon">📻</span><div><strong>Follow @CD_KSA</strong> on X for the official all-clear and guidance on what to do next.</div></div>
+      <div class="tip-item"><span class="tip-icon">📵</span><div><strong>Limit phone use</strong> to emergencies right after an incident — networks may be congested.</div></div>
+      <div class="tip-item" style="border-bottom:none"><span class="tip-icon">🧯</span><div><strong>Do not touch debris.</strong> Report any fallen material to Civil Defence on 998.</div></div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-text">Stay Safe KSA — Aggregated from open-source reporting. Not affiliated with any government. Always verify critical information with official Saudi sources.</div>
+    <div class="footer-links">
+      <a class="footer-link" href="https://www.aljazeera.com" target="_blank">Al Jazeera</a>
+      <a class="footer-link" href="https://sa.usembassy.gov" target="_blank">US Embassy KSA</a>
+      <a class="footer-link" href="https://www.flightradar24.com/blog/live/" target="_blank">Flightradar24</a>
+      <a class="footer-link" href="https://ops.group/blog/middle-east-airspace-update/" target="_blank">ops.group</a>
+      <a class="footer-link" href="https://www.arabnews.com" target="_blank">Arab News</a>
+      <a class="footer-link" href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function updateClock() {
+    const ast = new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Riyadh"}));
+    document.getElementById('clock').textContent =
+      [ast.getHours(), ast.getMinutes(), ast.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  function filterFeed(cat, btn) {
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#feed-items .event-item').forEach(item=>{
+      item.style.display = (cat==='all'||item.dataset.cat===cat) ? '' : 'none';
+    });
+  }
+
+  function doSignup() {
+    const el = document.getElementById('alert-email');
+    const email = el.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      el.style.borderColor='rgba(255,100,80,0.7)';
+      el.placeholder='Please enter a valid email';
+      return;
+    }
+    el.style.borderColor='';
+    document.getElementById('signup-success').style.display='block';
+    el.value=''; el.placeholder='your@email.com';
+  }
+
+  document.getElementById('alert-email').addEventListener('keydown', e=>{
+    if(e.key==='Enter') doSignup();
+  });
+</script>
+</body>
+</html>
