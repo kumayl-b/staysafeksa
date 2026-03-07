@@ -171,37 +171,32 @@ You are assessing the threat level for civilians in Saudi Arabia based on recent
 
 RUBRIC (assign exactly one level):
 
-Level 1 — ELEVATED
+Level 1 — MONITORED
   • Conflict is active in the broader region (Iran, Gulf)
   • No confirmed strikes on Saudi territory in the past 48 hours
   • Saudi air defenses on heightened alert but no engagement reported
 
-Level 2 — HIGH
+Level 2 — ELEVATED
   • Strikes confirmed on Saudi territory in the past 48 hours
   • All incoming missiles/drones intercepted; no confirmed civilian harm
   • Air defenses functioning normally
 
 Level 3 — SEVERE
-  • Active strikes confirmed TODAY, OR
-  • Intercept debris has caused civilian impact (injuries, property damage), OR
-  • Multiple strike waves in a single day
+  • Civilian areas directly hit, OR
+  • Confirmed civilian casualties in Saudi Arabia, OR
+  • Intercept debris causing injuries or significant property damage
 
-Level 4 — CRITICAL
-  • Strikes hitting civilian infrastructure (power, water, residential areas), OR
-  • Confirmed civilian casualties, OR
-  • Air defense systems partially overwhelmed (some missiles not intercepted)
-
-Level 5 — EXTREME (reserved)
-  • Sustained bombardment with mass civilian casualties
-  • Civilian evacuation ordered by Saudi government
-  • Air defenses failing to intercept majority of incoming threats
+Level 4 — EXTREME
+  • Sustained civilian bombardment with mass casualties, OR
+  • Air defense systems overwhelmed (multiple missiles/drones not intercepted), OR
+  • Saudi government orders civilian evacuations or declares state of emergency
 
 Respond ONLY with valid JSON, no markdown, no explanation outside the JSON:
 {
-  "level": <1-5>,
-  "label": "<ELEVATED|HIGH|SEVERE|CRITICAL|EXTREME>",
+  "level": <1-4>,
+  "label": "<MONITORED|ELEVATED|SEVERE|EXTREME>",
   "description": "<one sentence, plain language, describing the current situation for civilians>",
-  "bar_segments": <number of filled segments out of 5>
+  "bar_segments": <number of filled segments out of 4>
 }
 """
 
@@ -828,8 +823,8 @@ def main():
         desc      = threat["description"]
         # build severity bar: level segments filled, rest off
         bar_segs  = ""
-        colors    = ["on-1", "on-2", "on-3", "on-4", "on-4"]
-        for i in range(5):
+        colors    = ["on-1", "on-2", "on-3", "on-4"]
+        for i in range(4):
             cls = colors[i] if i < level else "off"
             bar_segs += f'<div class="tb-seg {cls}"></div>'
         threat_html = f"""      <div class="threat-banner">
