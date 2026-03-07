@@ -1,0 +1,5 @@
+requests
+anthropic
+beautifulsoup4
+PyGithub
+python-dotenv
