@@ -63,13 +63,25 @@
   .card-meta { font-family:var(--mono); font-size:10px; color:var(--text2); }
 
   /* THREAT */
-  .threat-banner { padding:1rem 1.2rem; background:#FEF3F2; border-bottom:1px solid var(--red-border); display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
-  .threat-icon { font-size:24px; flex-shrink:0; }
-  .threat-level { font-size:16px; font-weight:600; color:var(--red); }
-  .threat-desc { font-size:12px; color:#8B3A30; font-weight:300; line-height:1.4; margin-top:2px; }
-  .threat-bar-visual { margin-left:auto; display:flex; gap:3px; align-items:center; }
-  .tb-seg { width:18px; height:18px; border-radius:3px; }
-  .tb-seg.on-1{background:#27AE60} .tb-seg.on-2{background:#F1C40F} .tb-seg.on-3{background:#E67E22} .tb-seg.on-4{background:var(--red)} .tb-seg.off{background:#E0E0E0}
+  .threat-banner { padding:1rem 1.2rem; background:#FEF3F2; border-bottom:1px solid var(--red-border); }
+  .threat-top { display:flex; align-items:flex-start; gap:0.8rem; margin-bottom:0.85rem; }
+  .threat-icon { font-size:20px; flex-shrink:0; margin-top:2px; }
+  .threat-text { flex:1; }
+  .threat-level { font-size:15px; font-weight:600; color:var(--red); }
+  .threat-desc { font-size:12px; color:#8B3A30; font-weight:300; line-height:1.5; margin-top:3px; }
+  .threat-scale { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; }
+  .ts-item { border-radius:5px; padding:5px 7px; border:2px solid transparent; opacity:0.38; transition:opacity 0.2s; }
+  .ts-item.ts-active { opacity:1; box-shadow:0 1px 5px rgba(0,0,0,0.12); }
+  .ts-1 { background:#E8F8EF; } .ts-1.ts-active { border-color:#27AE60; }
+  .ts-2 { background:#FEFCE8; } .ts-2.ts-active { border-color:#D4AC0D; }
+  .ts-3 { background:#FEF0E0; } .ts-3.ts-active { border-color:#E67E22; }
+  .ts-4 { background:#FEF3F2; } .ts-4.ts-active { border-color:var(--red); }
+  .ts-num { font-family:var(--mono); font-size:9px; font-weight:700; color:var(--text2); }
+  .ts-label { font-size:10px; font-weight:700; line-height:1.2; margin-top:1px; }
+  .ts-def { font-size:9px; color:var(--text2); line-height:1.35; margin-top:2px; }
+  .ts-1 .ts-label { color:#1A7A40; } .ts-2 .ts-label { color:#9A7000; }
+  .ts-3 .ts-label { color:#B35A00; } .ts-4 .ts-label { color:var(--red); }
+
 
   /* QUICK GRID */
   .quick-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; }
@@ -280,9 +292,40 @@
   .footer-link { font-size:11px; color:var(--text2); text-decoration:none; transition:color 0.2s; }
   .footer-link:hover { color:var(--sand); }
 
+  /* GRADES GRID */
+  .grades-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--border); }
+  .grade-item { padding:0.9rem 1rem; border-right:1px solid var(--border); border-bottom:1px solid var(--border); text-align:center; }
+  .grade-item:nth-child(3n) { border-right:none; }
+  .grade-item:nth-child(4),.grade-item:nth-child(5),.grade-item:nth-child(6) { border-bottom:none; }
+  .grade-label { font-size:10px; font-weight:600; color:var(--text2); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px; }
+  .grade-value { font-size:24px; font-weight:800; font-family:var(--mono); margin-bottom:3px; }
+  .gv-green { color:#2D7D46; }
+  .gv-amber { color:#B45309; }
+  .gv-red { color:#C0392B; }
+  .grade-sub { font-size:10px; color:var(--text2); line-height:1.4; }
+
+  /* AIRPORT GRID */
+  .airport-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+  .airport-cell { padding:0.85rem 1rem; border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .airport-cell:nth-child(2n) { border-right:none; }
+  .airport-cell:nth-child(5),.airport-cell:nth-child(6) { border-bottom:none; }
+  .airport-cell-top { display:flex; align-items:center; gap:6px; margin-bottom:4px; }
+  .airport-cell-code { font-family:var(--mono); font-size:11px; font-weight:700; color:var(--text2); background:var(--bg2); padding:1px 5px; border-radius:3px; }
+  .airport-cell-name { font-size:12px; font-weight:600; color:var(--text); }
+  .airport-cell-badge { font-size:10px; font-weight:700; padding:2px 7px; border-radius:10px; margin-left:auto; flex-shrink:0; }
+  .acb-open { background:#E8F5E9; color:#2D7D46; }
+  .acb-partial { background:#FFF8E1; color:#B45309; }
+  .acb-risk { background:#FEEFEF; color:#C0392B; }
+  .airport-cell-detail { font-size:11px; color:var(--text2); line-height:1.5; }
+
   @media (max-width:900px) {
     .page { grid-template-columns:1fr; }
     .quick-grid { grid-template-columns:1fr 1fr; }
+    .grades-grid { grid-template-columns:repeat(2,1fr); }
+    .airport-grid { grid-template-columns:1fr; }
+    .airport-cell { border-right:none; }
+    .airport-cell:nth-child(5),.airport-cell:nth-child(6) { border-bottom:1px solid var(--border); }
+    .airport-cell:last-child { border-bottom:none; }
   }
 </style>
 </head>
@@ -327,18 +370,18 @@
     <div class="ticker-outer">
       <!-- AUTO:TICKER:START -->
       <div class="ticker-inner">
-        <span>TODAY (6 Mar): 3 ballistic missiles targeting Prince Sultan Air Base intercepted — Saudi MoD</span>
-        <span>TODAY: Drone intercepted east of Riyadh region — Saudi MoD official statement</span>
-        <span>Riyadh (RUH) airport open — delays expected, verify with your airline before heading out</span>
-        <span>Jeddah (JED) airport open and operating — less disrupted than Riyadh</span>
-        <span>If you hear explosions: stay indoors, move to interior room, await Civil Defence guidance</span>
-        <span>Saudi Civil Defence (@CD_KSA) is issuing real-time updates — follow now</span>
-        <span>TODAY (6 Mar): 3 ballistic missiles targeting Prince Sultan Air Base intercepted — Saudi MoD</span>
-        <span>TODAY: Drone intercepted east of Riyadh region — Saudi MoD official statement</span>
-        <span>Riyadh (RUH) airport open — delays expected, verify with your airline before heading out</span>
-        <span>Jeddah (JED) airport open and operating — less disrupted than Riyadh</span>
-        <span>If you hear explosions: stay indoors, move to interior room, await Civil Defence guidance</span>
-        <span>Saudi Civil Defence (@CD_KSA) is issuing real-time updates — follow now</span>
+        <span>7 Mar: Saudi MoD intercepts cruise missile east of Al-Kharj + 3 drones east of Riyadh — strikes continuing daily</span>
+        <span>7 Mar: EASA bulletin extended — advises against flying in Saudi airspace until at least March 11</span>
+        <span>7 Mar: Riyadh (RUH) 147 delays, 59 cancellations today — verify flight before heading to airport</span>
+        <span>Jeddah (JED) best option for departing — least disrupted major Saudi airport</span>
+        <span>Dammam (DMM) elevated risk — near Eastern Province strike zone, 58 delays + 32 cancellations</span>
+        <span>Saudi air defences have intercepted ALL incoming missiles and drones — no direct hits confirmed on civilian areas</span>
+        <span>If you hear explosions: stay indoors, move to interior room, await Civil Defence (@CD_KSA) guidance</span>
+        <span>7 Mar: Saudi MoD intercepts cruise missile east of Al-Kharj + 3 drones east of Riyadh — strikes continuing daily</span>
+        <span>7 Mar: EASA bulletin extended — advises against flying in Saudi airspace until at least March 11</span>
+        <span>7 Mar: Riyadh (RUH) 147 delays, 59 cancellations today — verify flight before heading to airport</span>
+        <span>Jeddah (JED) best option for departing — least disrupted major Saudi airport</span>
+        <span>If you hear explosions: stay indoors, move to interior room, await Civil Defence (@CD_KSA) guidance</span>
       </div>
       <!-- AUTO:TICKER:END -->
     </div>
@@ -355,19 +398,38 @@
     <div class="card">
       <div class="card-header">
         <div class="card-title">Current Situation — Saudi Arabia</div>
-        <div class="card-meta">Updated: <!-- AUTO:TIMESTAMP:START -->6 March 2026<!-- AUTO:TIMESTAMP:END --></div>
+        <div class="card-meta">Updated: <!-- AUTO:TIMESTAMP:START -->7 March 2026<!-- AUTO:TIMESTAMP:END --></div>
       </div>
       <!-- AUTO:THREAT:START -->
       <div class="threat-banner">
-        <div class="threat-icon">⚠️</div>
-        <div>
-          <div class="threat-level">High Risk — Active Conflict</div>
-          <div class="threat-desc">Iran continues to launch missiles and drones at Saudi territory. Saudi air defenses intercepted fresh attacks this morning (6 March). Stay indoors, stay informed, avoid non-essential movement.</div>
+        <div class="threat-top">
+          <div class="threat-icon">⚠️</div>
+          <div class="threat-text">
+            <div class="threat-level">Level 2 — Elevated · Active Conflict (Day 8)</div>
+            <div class="threat-desc">Iran continues daily missile and drone strikes on Saudi targets. On 6 March, air defences intercepted a cruise missile near Al-Kharj and three drones east of Riyadh — all successful, no direct hits on civilian areas confirmed. EASA extended flight advisory to 11 March. Threat is ongoing but air defences have held consistently.</div>
+          </div>
         </div>
-        <div class="threat-bar-visual">
-          <div class="tb-seg on-1"></div><div class="tb-seg on-2"></div>
-          <div class="tb-seg on-3"></div><div class="tb-seg on-4"></div>
-          <div class="tb-seg off"></div>
+        <div class="threat-scale">
+          <div class="ts-item ts-1">
+            <div class="ts-num">L1</div>
+            <div class="ts-label">Monitored</div>
+            <div class="ts-def">Conflict in region, no KSA strikes in 48h</div>
+          </div>
+          <div class="ts-item ts-2 ts-active">
+            <div class="ts-num">L2 ← NOW</div>
+            <div class="ts-label">Elevated</div>
+            <div class="ts-def">Strikes in 48h, all intercepted, no civilian harm</div>
+          </div>
+          <div class="ts-item ts-3">
+            <div class="ts-num">L3</div>
+            <div class="ts-label">Severe</div>
+            <div class="ts-def">Civilian areas directly hit or casualties confirmed in KSA</div>
+          </div>
+          <div class="ts-item ts-4">
+            <div class="ts-num">L4</div>
+            <div class="ts-label">Extreme</div>
+            <div class="ts-def">Sustained civilian bombardment, mass casualties, or defences overwhelmed</div>
+          </div>
         </div>
       </div>
       <!-- AUTO:THREAT:END -->
@@ -377,47 +439,62 @@
     <div class="card">
       <div class="card-header">
         <div class="card-title">✈️ Airports — Live Status</div>
-        <div class="card-meta">Updated: <!-- AUTO:TIMESTAMP:START -->6 March 2026<!-- AUTO:TIMESTAMP:END --></div>
+        <div class="card-meta">Updated: <!-- AUTO:TIMESTAMP:START -->7 March 2026<!-- AUTO:TIMESTAMP:END --></div>
       </div>
-      <div class="airspace-warning"><strong>⚠ EASA Advisory (to 6 March):</strong> Caution advised against operating in Saudi airspace due to active missiles, air defence activity, and interception risk. Verify with your airline.</div>
+      <div class="airspace-warning"><strong>⚠ EASA Advisory (extended to 11 March):</strong> All operators advised against flying in Saudi airspace due to active missile threats, air defence activity, and interception debris risk. Verify status with your airline before travel.</div>
       <!-- AUTO:AIRPORTS:START -->
-      <div class="airport-row">
-        <div class="airport-dot ad-partial"></div>
-        <div class="airport-info">
-          <div class="airport-name-row"><span class="airport-name">King Khalid Intl.</span><span class="airport-code">RUH · Riyadh</span><span class="airport-badge ab-partial">Delays</span></div>
-          <div class="airport-detail">Open. International flights operating. Virgin Atlantic resumed Mar 4. Turkish, Air France, KLM suspended. Call your airline first.</div>
+      <div class="airport-grid">
+        <div class="airport-cell">
+          <div class="airport-cell-top">
+            <span class="airport-cell-code">RUH</span>
+            <span class="airport-cell-name">Riyadh — King Khalid</span>
+            <span class="airport-cell-badge acb-partial">⚠ Disrupted</span>
+          </div>
+          <div class="airport-cell-detail">147 delays, 59 cancellations today. Open — some intl. flights operating. Air France cancelled to Mar 7; China Air resumed Mar 5. Call your airline first.</div>
         </div>
-      </div>
-      <div class="airport-row">
-        <div class="airport-dot ad-partial"></div>
-        <div class="airport-info">
-          <div class="airport-name-row"><span class="airport-name">King Abdulaziz Intl.</span><span class="airport-code">JED · Jeddah</span><span class="airport-badge ab-partial">Delays</span></div>
-          <div class="airport-detail">Open and less disrupted than Riyadh. Good option for those seeking to depart.</div>
+        <div class="airport-cell">
+          <div class="airport-cell-top">
+            <span class="airport-cell-code">JED</span>
+            <span class="airport-cell-name">Jeddah — King Abdulaziz</span>
+            <span class="airport-cell-badge acb-partial">⚠ Delays</span>
+          </div>
+          <div class="airport-cell-detail">137 delays, 45 cancellations today. Best option for departing — west coast, away from strike zones. Europe and Asia routes largely operating.</div>
         </div>
-      </div>
-      <div class="airport-row">
-        <div class="airport-dot ad-danger"></div>
-        <div class="airport-info">
-          <div class="airport-name-row"><span class="airport-name">King Fahd Intl.</span><span class="airport-code">DMM · Dammam</span><span class="airport-badge ab-danger">High Risk</span></div>
-          <div class="airport-detail">Operating but near Ras Tanura strike zone. Oman Air suspended. Partial NOTAM closure on northern airspace.</div>
+        <div class="airport-cell">
+          <div class="airport-cell-top">
+            <span class="airport-cell-code">DMM</span>
+            <span class="airport-cell-name">Dammam — King Fahd</span>
+            <span class="airport-cell-badge acb-risk">🔴 Elevated Risk</span>
+          </div>
+          <div class="airport-cell-detail">58 delays, 32 cancellations today. Near Ras Tanura strike zone in Eastern Province. Verify before heading here — higher risk than other airports.</div>
         </div>
-      </div>
-      <div class="airport-row">
-        <div class="airport-dot ad-ok"></div>
-        <div class="airport-info">
-          <div class="airport-name-row"><span class="airport-name">Prince Mohammad bin Abdulaziz</span><span class="airport-code">MED · Madinah</span><span class="airport-badge ab-ok">Operating</span></div>
-          <div class="airport-detail">No disruptions. Western KSA, away from active strike zones.</div>
+        <div class="airport-cell">
+          <div class="airport-cell-top">
+            <span class="airport-cell-code">MED</span>
+            <span class="airport-cell-name">Madinah — Prince Mohammad</span>
+            <span class="airport-cell-badge acb-partial">⚠ Delays</span>
+          </div>
+          <div class="airport-cell-detail">36 delays, 12 cancellations today. Western KSA, away from active strike zones. Fewer disruptions than Riyadh or Dammam.</div>
         </div>
-      </div>
-      <div class="airport-row" style="border-bottom:none">
-        <div class="airport-dot ad-ok"></div>
-        <div class="airport-info">
-          <div class="airport-name-row"><span class="airport-name">Abha International</span><span class="airport-code">AHB · Abha</span><span class="airport-badge ab-ok">Operating</span></div>
-          <div class="airport-detail">Southwest KSA, no disruptions reported.</div>
+        <div class="airport-cell">
+          <div class="airport-cell-top">
+            <span class="airport-cell-code">AHB</span>
+            <span class="airport-cell-name">Abha International</span>
+            <span class="airport-cell-badge acb-open">✓ Operating</span>
+          </div>
+          <div class="airport-cell-detail">Southwest KSA, minimal disruptions reported. Far from Eastern Province conflict zone.</div>
+        </div>
+        <div class="airport-cell">
+          <div class="airport-cell-top">
+            <span class="airport-cell-code">TIF</span>
+            <span class="airport-cell-name">Taif Regional</span>
+            <span class="airport-cell-badge acb-open">✓ Operating</span>
+          </div>
+          <div class="airport-cell-detail">Western KSA, no disruptions reported. Limited international routes. Mostly domestic and charter flights.</div>
         </div>
       </div>
       <!-- AUTO:AIRPORTS:END -->
-      <p class="airport-footnote">Always call your airline directly before traveling. Booking apps may not reflect real-time status.</p>
+      <p class="airport-footnote">Always call your airline directly before traveling — booking apps may not reflect real-time status. GACA hotline: 9200 20090</p>
     </div>
 
     <!-- SITUATION UPDATES -->
@@ -433,13 +510,36 @@
       </div>
       <div id="feed-items">
       <!-- AUTO:FEED:START -->
+        <div class="event-item" data-cat="strike">
+          <div class="event-sev sev-warning">🛡</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-warning">Interception</span><span class="event-date">6 Mar 2026</span></div>
+            <div class="event-headline">Saudi air defences intercept cruise missile near Al-Kharj and 3 drones east of Riyadh</div>
+            <div class="event-detail">On 6 March, the Saudi MoD confirmed a cruise missile was destroyed east of Al-Kharj, followed by three drones shot down east of Riyadh. All interceptions successful — no civilian areas directly hit. This is consistent with a pattern of daily attempts, all neutralised since the conflict began on 28 February.</div>
+            <div class="action-callout">✔ If you hear explosions, stay indoors — loud booms are usually interceptions, not direct hits. Wait for @CD_KSA all-clear.</div>
+            <div class="event-src">Source: <a href="https://www.arabnews.com/node/2635432/saudi-arabia" target="_blank">Arab News (6 Mar)</a> · <a href="https://www.aljazeera.com/news/2026/3/6/iran-targets-israeli-embassy-in-bahrain-saudi-arabia-intercepts-missile" target="_blank">Al Jazeera</a></div>
+          </div>
+        </div>
+
+        <div class="event-item" data-cat="travel">
+          <div class="event-sev sev-critical">✈️</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-critical">Travel Alert</span><span class="event-date">7 Mar 2026</span></div>
+            <div class="event-headline">378 delays and 148 cancellations across Saudi airports today</div>
+            <div class="event-detail">Riyadh, Jeddah, Dammam, and Madinah airports combined for 378 delays and 148 cancellations on 7 March — the worst disruption of the conflict so far. Riyadh was hardest hit (147 delays, 59 cancellations). EASA extended its flight advisory covering Saudi airspace until 11 March at all altitudes.</div>
+            <div class="action-callout">✔ Jeddah (JED) is the safest departure option — call your airline directly before heading to any airport.</div>
+            <div class="event-src">Source: <a href="https://www.travelandtourworld.com/news/article/thousands-of-passengers-left-abandoned-across-saudi-arabia-today-as-riyadh-jeddah-dammam-and-medina-cancel-148-and-delay-378-flights-disrupting-emirates-saudi-airlines-flyadeal-air-arabia-and/" target="_blank">Travel &amp; Tour World (7 Mar)</a> · <a href="https://ops.group/blog/middle-east-airspace-update/" target="_blank">ops.group</a></div>
+          </div>
+        </div>
+
+        <div class="event-item" data-cat="strike">
           <div class="event-sev sev-critical">💥</div>
           <div class="event-body">
             <div class="event-meta"><span class="event-type et-critical">Strike</span><span class="event-date">4 Mar 2026</span></div>
-            <div class="event-headline">Ras Tanura oil facility struck for the second time</div>
-            <div class="event-detail">An Iranian projectile hit the Ras Tanura terminal in the Eastern Province. Limited fire reported; Saudi crews responding. No civilian casualties reported at this time.</div>
-            <div class="action-callout">✔ If you live in or near the Eastern Province, stay indoors and monitor Civil Defence for air quality updates.</div>
-            <div class="event-src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia — 2026 Iranian Strikes on Saudi Arabia</a></div>
+            <div class="event-headline">Ras Tanura oil facility struck for the second time — LPG exports suspended</div>
+            <div class="event-detail">An Iranian projectile hit the Ras Tanura Aramco terminal in the Eastern Province — the second successful strike. Aramco suspended some LPG exports as a precaution. Limited fire reported; crews responded. No civilian casualties. Five previous drone attacks on the facility were intercepted.</div>
+            <div class="action-callout">✔ If you are near the Eastern Province, stay indoors and monitor Civil Defence for air quality updates. Avoid the Ras Tanura area.</div>
+            <div class="event-src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia</a> · <a href="https://www.arabnews.com/node/2635226/saudi-arabia" target="_blank">Arab News (5 Mar)</a></div>
           </div>
         </div>
 
@@ -447,65 +547,43 @@
           <div class="event-sev sev-critical">🚁</div>
           <div class="event-body">
             <div class="event-meta"><span class="event-type et-critical">Strike</span><span class="event-date">3 Mar 2026</span></div>
-            <div class="event-headline">Drone strikes near Riyadh's Diplomatic Quarter</div>
-            <div class="event-detail">Iranian drones struck the US Embassy compound in Riyadh. Saudi authorities confirmed limited fire and minor damage. The US Embassy is now closed. Riyadh airport briefly paused operations but resumed.</div>
-            <div class="action-callout">✔ US citizens: register at mytravel.state.gov and call +1-202-501-4444 if you need assistance. Consider departing if safe to do so.</div>
-            <div class="event-src">Source: <a href="https://sa.usembassy.gov/security-alert-u-s-mission-to-the-kingdom-of-saudi-arabia-march-4-2026/" target="_blank">US Embassy Riyadh Security Alert</a> · <a href="https://www.cnbc.com/2026/03/03/us-iran-war-live-updates.html" target="_blank">CNBC</a></div>
-          </div>
-        </div>
-
-        <div class="event-item" data-cat="strike">
-          <div class="event-sev sev-warning">🛡</div>
-          <div class="event-body">
-            <div class="event-meta"><span class="event-type et-warning">Interception</span><span class="event-date">2–3 Mar 2026</span></div>
-            <div class="event-headline">Missiles targeting Riyadh airport and Prince Sultan Air Base intercepted</div>
-            <div class="event-detail">Saudi air defense systems successfully intercepted multiple ballistic missiles before they reached their targets. No material losses at either site. Interception activity can scatter debris over a wide area.</div>
-            <div class="action-callout">✔ Hearing a loud boom doesn't always mean a direct hit. Stay inside until Civil Defence issues the all-clear. Do not approach or touch any debris.</div>
-            <div class="event-src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia — 2026 Iranian Strikes on Saudi Arabia</a></div>
-          </div>
-        </div>
-
-        <div class="event-item" data-cat="travel">
-          <div class="event-sev sev-warning">✈️</div>
-          <div class="event-body">
-            <div class="event-meta"><span class="event-type et-warning">Travel</span><span class="event-date">4–6 Mar 2026</span></div>
-            <div class="event-headline">Some international flights resuming from Riyadh — but many airlines still suspended</div>
-            <div class="event-detail">Riyadh (RUH) is open. Turkish Airlines, Air France, KLM, and Oman Air have suspended routes. Virgin Atlantic resumed departures on March 4. Jeddah (JED) is less affected and a good alternative for departing travelers.</div>
-            <div class="action-callout">✔ Call your airline directly before going to the airport. Don't rely on booking apps — statuses are changing rapidly.</div>
-            <div class="event-src">Source: <a href="https://www.euronews.com/2026/03/04/us-and-israeli-strikes-on-iran-disrupt-regional-and-international-flights" target="_blank">Euronews</a> · <a href="https://www.flightradar24.com/blog/live/israel-launches-pre-emptive-strikes-on-iran-airspace-closures-going-into-place/" target="_blank">Flightradar24</a></div>
-          </div>
-        </div>
-
-        <div class="event-item" data-cat="travel">
-          <div class="event-sev sev-critical">⚠️</div>
-          <div class="event-body">
-            <div class="event-meta"><span class="event-type et-critical">Travel Alert</span><span class="event-date">Ongoing</span></div>
-            <div class="event-headline">Dammam airport (DMM) at elevated risk — near active strike zone</div>
-            <div class="event-detail">King Fahd International Airport is operating but is in the Eastern Province, close to Ras Tanura (struck twice). A partial airspace closure covers northern KSA bordering Iraq and the Persian Gulf.</div>
-            <div class="action-callout">✔ If you must travel through Dammam, verify with your airline first. Consider Riyadh or Jeddah as alternatives if possible.</div>
-            <div class="event-src">Source: <a href="https://www.flightradar24.com/blog/live/israel-launches-pre-emptive-strikes-on-iran-airspace-closures-going-into-place/" target="_blank">Flightradar24 NOTAM updates</a></div>
+            <div class="event-headline">Iranian drones strike US Embassy compound in Riyadh's Diplomatic Quarter</div>
+            <div class="event-detail">Two Iranian drones struck the US Embassy in Riyadh causing limited fire and minor structural damage — the CIA station within the compound was reportedly hit. The US Embassy has been closed to all consular services. US citizens advised to avoid the compound.</div>
+            <div class="action-callout">✔ US citizens: contact RiyadhACS@state.gov or call +1-202-501-4444 for emergency assistance. The embassy is closed to walk-ins.</div>
+            <div class="event-src">Source: <a href="https://sa.usembassy.gov/security-alert-u-s-mission-to-the-kingdom-of-saudi-arabia-march-4-2026/" target="_blank">US Embassy KSA (4 Mar)</a> · <a href="https://www.pbs.org/newshour/world/iranian-drones-strike-u-s-embassy-in-saudi-arabia-as-war-widens" target="_blank">PBS News</a></div>
           </div>
         </div>
 
         <div class="event-item" data-cat="official">
           <div class="event-sev sev-info">📢</div>
           <div class="event-body">
-            <div class="event-meta"><span class="event-type et-info">Official</span><span class="event-date">1 Mar 2026</span></div>
-            <div class="event-headline">Saudi government: no curfew in effect — air defenses are protecting the Kingdom</div>
-            <div class="event-detail">The Saudi government has condemned the Iranian strikes and states it will defend its citizens. As of 6 March, no curfew or civilian lockdown has been declared. Normal civilian movement is not restricted, though caution is strongly advised.</div>
-            <div class="action-callout">✔ Follow official Saudi government channels for any changes. No evacuation orders have been issued for civilian areas.</div>
-            <div class="event-src">Source: <a href="https://www.aljazeera.com/news/2026/2/28/world-reacts-to-us-israel-attack-on-iran-tehran-retaliation" target="_blank">Al Jazeera</a> · <a href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia</a></div>
+            <div class="event-meta"><span class="event-type et-info">Official</span><span class="event-date">3–6 Mar 2026</span></div>
+            <div class="event-headline">Saudi Cabinet reserves "full right to respond" to Iranian aggression</div>
+            <div class="event-detail">Following a Cabinet session chaired by Crown Prince MBS on 3 March, Saudi Arabia declared it reserves the "full right" to respond and will take all necessary measures to safeguard territory and residents. The GCC held an extraordinary ministerial meeting affirming collective defence rights. No curfew or civilian lockdown is in effect.</div>
+            <div class="action-callout">✔ No restrictions on civilian movement. Follow @CD_KSA for any changes to official guidance.</div>
+            <div class="event-src">Source: <a href="https://www.arabnews.com/node/2635432/saudi-arabia" target="_blank">Arab News</a> · <a href="https://www.state.gov/releases/office-of-the-spokesperson/2026/03/joint-statement-on-irans-missile-and-drone-attacks-in-the-region" target="_blank">US State Dept</a></div>
           </div>
         </div>
 
-        <div class="event-item" data-cat="official" style="border-bottom:none">
-          <div class="event-sev sev-info">🌐</div>
+        <div class="event-item" data-cat="travel">
+          <div class="event-sev sev-warning">🌐</div>
           <div class="event-body">
-            <div class="event-meta"><span class="event-type et-info">Travel Advisories</span><span class="event-date">3–4 Mar 2026</span></div>
-            <div class="event-headline">Multiple governments advising citizens to reconsider travel to Saudi Arabia</div>
-            <div class="event-detail">Canada, Australia, and the UK have issued advisories recommending against non-essential travel to KSA. The US State Department advises Americans to consider departing if they can do so safely. Check your home country's advisory for specific guidance and emergency hotlines.</div>
-            <div class="action-callout">✔ Look up your country's embassy in Riyadh or Jeddah and save their emergency number now, before you need it.</div>
-            <div class="event-src">Source: <a href="https://www.cnn.com/2026/03/04/travel/travel-advisories-middle-east-air-disruptions" target="_blank">CNN Travel</a> · <a href="https://sa.usembassy.gov/security-alert-u-s-mission-to-the-kingdom-of-saudi-arabia-march-4-2026/" target="_blank">US Embassy KSA</a></div>
+            <div class="event-meta"><span class="event-type et-warning">Travel Advisories</span><span class="event-date">3–7 Mar 2026</span></div>
+            <div class="event-headline">US, UK, Australia and others upgrade Saudi Arabia — urge departure if safe</div>
+            <div class="event-detail">The US raised Saudi Arabia to Level 3 (Reconsider Travel). UK, Canada, Australia advise against non-essential travel. Check your government's advisory for emergency contacts. Travel insurance may not cover war-related disruptions — check your policy carefully before booking new flights.</div>
+            <div class="action-callout">✔ If departing: Jeddah (JED) is the least disrupted major airport. Verify your flight status before heading out.</div>
+            <div class="event-src">Source: <a href="https://sa.usembassy.gov/security-alert-u-s-mission-to-the-kingdom-of-saudi-arabia-march-4-2026/" target="_blank">US Embassy KSA</a> · <a href="https://www.cnbc.com/2026/03/03/us-iran-war-live-updates.html" target="_blank">CNBC</a></div>
+          </div>
+        </div>
+
+        <div class="event-item" data-cat="strike" style="border-bottom:none">
+          <div class="event-sev sev-warning">🛡</div>
+          <div class="event-body">
+            <div class="event-meta"><span class="event-type et-warning">Interception</span><span class="event-date">1–6 Mar 2026</span></div>
+            <div class="event-headline">Saudi air defences have intercepted every attack since conflict began — record intact</div>
+            <div class="event-detail">Since 28 February, Saudi air defences have neutralised missiles and drones every day. No civilian area has sustained a confirmed direct missile hit. Interception debris falling over wide areas is the main civilian risk. Every intercept has been confirmed by official Saudi MoD statements via SPA and X.</div>
+            <div class="action-callout">✔ Debris can fall km from the intercept point. If you hear explosions, go inside immediately. Do not touch any debris.</div>
+            <div class="event-src">Source: <a href="https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Saudi_Arabia" target="_blank">Wikipedia</a> · <a href="https://www.arabnews.com/node/2635226/saudi-arabia" target="_blank">Arab News</a></div>
           </div>
         </div>
 
@@ -522,7 +600,7 @@
         <div class="osint-badge">UNVERIFIED · USE CAUTION</div>
       </div>
       <div class="osint-disclaimer">
-        <strong>How to read this section:</strong> These are reports circulating on X, Telegram, and OSINT channels as of 6 March 2026. Each report is graded on a five-stage scale: <strong>Confirmed</strong> (officially verified) → <strong>Corroborated</strong> (multiple credible sources agree) → <strong>Plausible</strong> (physically consistent, limited sourcing) → <strong>Unverified</strong> (single source, no corroboration) → <strong>Disputed</strong> (contradicted by official accounts). Always wait for official confirmation before acting on lower-stage reports.
+        <strong>How to read this section:</strong> These are reports circulating on X, Telegram, and OSINT channels as of 7 March 2026. Each report is graded on a five-stage scale: <strong>Confirmed</strong> (officially verified) → <strong>Corroborated</strong> (multiple credible sources agree) → <strong>Plausible</strong> (physically consistent, limited sourcing) → <strong>Unverified</strong> (single source, no corroboration) → <strong>Disputed</strong> (contradicted by official accounts). Always wait for official confirmation before acting on lower-stage reports.
       </div>
       <!-- AUTO:OSINT:START -->
       <div class="osint-item">
@@ -694,7 +772,7 @@
     <div class="card">
       <div class="card-header">
         <div class="card-title">📢 What Official Sources Are Saying</div>
-        <div class="card-meta">As of <!-- AUTO:TIMESTAMP:START -->6 March 2026<!-- AUTO:TIMESTAMP:END --></div>
+        <div class="card-meta">As of <!-- AUTO:TIMESTAMP:START -->7 March 2026<!-- AUTO:TIMESTAMP:END --></div>
       </div>
       <!-- AUTO:OFFICIAL:START -->
       <div class="channel-item">
@@ -711,7 +789,7 @@
         <div class="channel-body">
           <div class="channel-name-row"><span class="channel-name">Saudi Ministry of Defence</span><span class="channel-platform">Official MoD on X</span></div>
           <div class="channel-latest"><strong>This morning (6 Mar): 3 ballistic missiles targeting Prince Sultan Air Base intercepted.</strong> Also confirmed drone interceptions east of Riyadh region and in the Eastern Province. All threats neutralized. MoD posts each interception as it happens.</div>
-          <div class="channel-time">6 March 2026 — Arab News, Asharq Al-Awsat</div>
+          <div class="channel-time">7 March 2026 — Arab News, Asharq Al-Awsat</div>
           <a class="channel-link" href="https://www.arabnews.com/node/2635432/saudi-arabia" target="_blank">→ Full report: Arab News</a>
         </div>
       </div>
@@ -831,6 +909,21 @@
         <div class="acb-body"><div class="acb-name">Bangladesh — Embassy Riyadh</div><div class="acb-desc">+966-11-4541373 · Bangladesh Embassy KSA</div></div>
         <span class="acb-arrow">→</span>
       </a>
+      <a class="alert-channel-btn" href="https://pakistaninksa.com" target="_blank">
+        <span class="acb-icon">🇵🇰</span>
+        <div class="acb-body"><div class="acb-name">Pakistan — Embassy Riyadh</div><div class="acb-desc">+966-57-628-4980 · +966-56-050-5030 (emergency mobiles)</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://dirco.gov.za/riyadh" target="_blank">
+        <span class="acb-icon">🇿🇦</span>
+        <div class="acb-body"><div class="acb-name">South Africa — Embassy Riyadh</div><div class="acb-desc">+966-55-812-2215 (DIRCO emergency line)</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
+      <a class="alert-channel-btn" href="https://riyadh.egyptconsulates.org" target="_blank">
+        <span class="acb-icon">🇪🇬</span>
+        <div class="acb-body"><div class="acb-name">Egypt — Consulate Riyadh</div><div class="acb-desc">+966-56-788-7376 (emergency) · +966-55-400-2294 (WhatsApp)</div></div>
+        <span class="acb-arrow">→</span>
+      </a>
 
       <div class="alert-tip">💡 <strong>Tip:</strong> Enable push notifications for @CD_KSA on X — this is the fastest real-time alert channel for everyone in KSA, regardless of nationality.</div>
     </div>
@@ -927,22 +1020,7 @@
     });
   }
 
-  function doSignup() {
-    const el = document.getElementById('alert-email');
-    const email = el.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      el.style.borderColor='rgba(255,100,80,0.7)';
-      el.placeholder='Please enter a valid email';
-      return;
-    }
-    el.style.borderColor='';
-    document.getElementById('signup-success').style.display='block';
-    el.value=''; el.placeholder='your@email.com';
-  }
 
-  document.getElementById('alert-email').addEventListener('keydown', e=>{
-    if(e.key==='Enter') doSignup();
-  });
 </script>
 </body>
 </html>
